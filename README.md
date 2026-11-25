@@ -13,8 +13,8 @@ This repository holds what the apps and the store listings link to:
 - `docs/` — served by GitHub Pages at https://zamsh.github.io/Svitlo_releases/: the
   [privacy policy](https://zamsh.github.io/Svitlo_releases/privacy), the
   [support page](https://zamsh.github.io/Svitlo_releases/support) and the Android testing page
-- `gpv-index/`, `roe-index/`, `khoe-index/` — address → sub-queue indexes for Poltava, Rivne and the Kharkiv
-  region, which the apps download and search on the device: `index.json` (rows of the operator's
+- `gpv-index/`, `roe-index/`, `khoe-index/`, `voe-index/` — address → sub-queue indexes for Poltava, Rivne, the Kharkiv
+  region and Volyn, which the apps download and search on the device: `index.json` (rows of the operator's
   document and the addresses parsed from them), `meta.json` (source document, its hash and validity),
   `report.json` (validation report of the last build)
 

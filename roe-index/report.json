@@ -1,29 +1,29 @@
 {
  "meta": {
-  "url": "https://www.roe.vsei.ua/wp-content/uploads/2026/11/GPV_cherga_Rivnenska_oblast.pdf",
-  "city_url": "https://www.roe.vsei.ua/wp-content/uploads/2026/10/GPV_cherga_misto_Rivne-1.pdf",
-  "sha256": "bcf1c819f878839698ced8f9fe8680aa04eec786d0d0121b96a9a81cbb9f0ea3",
-  "city_sha256": "ca42eff547e76eaf3fcd5db0adb3862390e20b3d2198ea5ff1d1568a044754f1",
+  "url": "https://www.roe.vsei.ua/wp-content/uploads/2026/11/GPV_cherga_Rivnenska_oblast-2-.pdf",
+  "city_url": "https://www.roe.vsei.ua/wp-content/uploads/2026/11/GPV_cherga_misto_Rivne-2.pdf",
+  "sha256": "8a2e9b77f76eb6515d13b96f94d4c6540e3cf9da828e2746a106e31575a55fe8",
+  "city_sha256": "202245dac3da75074997b808398a66d5009d1a71a15688cea6edb805232efdb4",
   "valid_from": null,
   "valid_to": null,
-  "generated_at": "2026-11-26T14:18:56+00:00"
+  "generated_at": "2026-11-27T14:18:46+00:00"
  },
  "stats": {
   "city_rows": 82,
   "region_rows": 664,
-  "entries": 6006,
+  "entries": 6016,
   "rows_per_queue": {
-   "1.1": 65,
+   "1.1": 63,
    "1.2": 67,
-   "2.1": 53,
+   "2.1": 54,
    "2.2": 86,
    "3.1": 59,
    "3.2": 63,
    "4.1": 67,
    "4.2": 53,
-   "5.1": 65,
+   "5.1": 67,
    "5.2": 51,
-   "6.1": 60,
+   "6.1": 59,
    "6.2": 57
   },
   "rows_without_one_queue": 0,

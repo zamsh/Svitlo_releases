@@ -1,7 +1,7 @@
 # Черга — public files
 
-«Черга: графік відключень» shows the hourly power-outage schedule of your sub-queue for 17 Ukrainian grid
-operators: home screen widgets, notifications before outages, several places, and the sub-queue found by
+«Черга: графік відключень» shows the hourly power-outage schedule of your sub-queue for 21 Ukrainian grid
+operators (20 regions): home screen widgets, notifications before outages, several places, and the sub-queue found by
 address. iOS 17+ and Android; the app UI is in Ukrainian. Source code is private.
 
 - **iOS:** App Store (app id 6834474632; 1.12.0 submitted for review on 2026-11-14), TestFlight for testers.

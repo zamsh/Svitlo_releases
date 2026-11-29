@@ -1,6 +1,6 @@
 # Черга — політика конфіденційності
 
-_Чинна з 12 листопада 2026 року (оновлено: звіти про збої та статистика). Стосується застосунків «Черга» для iOS і Android._
+_Чинна з 12 листопада 2026 року (оновлено 29 листопада 2026: запити до нашого сервера для Київської області та новорічної теми). Стосується застосунків «Черга» для iOS і Android._
 
 **Коротко:** застосунок не має облікових записів і реклами й не збирає персональних даних. Щоб
 знаходити помилки, він надсилає знеособлені звіти про збої та статистику використання (Firebase від
@@ -15,13 +15,19 @@ Google). Це можна вимкнути в налаштуваннях. Усе,
 
 ## Які запити робить застосунок
 
-Застосунок сам завантажує графіки з офіційних джерел, без власного сервера посередника:
+Застосунок сам завантажує графіки з офіційних джерел, без власного сервера посередника (крім
+Київської області, див. нижче):
 
 - **сайт або сервіс обленерго вашого регіону** (наприклад, poe.pl.ua, yasno.ua, dtek-…, loe.lviv.ua);
   запитується тільки джерело обраного регіону;
 - **raw.githubusercontent.com**: довідники «адреса → підчерга» для деяких регіонів, які ми
   публікуємо на GitHub;
-- **docs.google.com**: публічні таблиці адрес Запоріжжяобленерго (тільки для цього регіону).
+- **docs.google.com**: публічні таблиці адрес Запоріжжяобленерго (тільки для цього регіону);
+- **наш сервер (svitlo-push.svitlo-push.workers.dev)**: копія графіка Київської області (сайт ДТЕК
+  Київські регіональні електромережі не дає читати графік застосункам, тож сервер бере його з відкритого
+  дзеркала й віддає застосунку; тільки для цього регіону) і, у новорічний сезон, чи йде зараз сніг у
+  регіонах (для новорічної теми). У цих запитах немає ні адреси, ні підчерги, ні ідентифікатора
+  пристрою: сервер відповідає всім однаково.
 
 Як і будь-який вебсервер, ці сервіси бачать IP-адресу вашого пристрою та час запиту. Їхню обробку даних
 регулюють їхні власні політики.
@@ -100,7 +106,7 @@ Geocoder від Google на Android. Координати не зберігаю�
 
 # Cherha («Черга») — Privacy Policy
 
-_Effective 12 November 2026. Applies to the Cherha («Черга») apps for iOS and Android._
+_Effective 12 November 2026 (updated 29 November 2026: requests to our server for Kyiv oblast and the New Year theme). Applies to the Cherha («Черга») apps for iOS and Android._
 
 **In short:** the app has no accounts or ads and collects no personal data. To find bugs it sends
 anonymous crash reports and usage statistics (Google's Firebase), which you can turn off in Settings.
@@ -111,10 +117,14 @@ downloaded schedules and address directories (a cache, so the widget works offli
 the developer and is removed when you delete the app.
 
 **Network requests.** The app downloads schedules straight from official sources, with no server of
-ours in between:
+ours in between (except Kyiv oblast, see below):
 - the grid operator of your selected region (only that region's source);
 - raw.githubusercontent.com, for the address → sub-queue directories we publish on GitHub;
-- docs.google.com, for Zaporizhzhiaoblenergo's public address sheets (that region only).
+- docs.google.com, for Zaporizhzhiaoblenergo's public address sheets (that region only);
+- our server (svitlo-push.svitlo-push.workers.dev), for a copy of the Kyiv oblast schedule (the operator's
+  site doesn't let apps read it, so the server takes it from a public mirror; that region only) and, in
+  the New Year season, which regions it is snowing in (for the New Year theme). These requests carry no
+  address, sub-queue or device identifier: the server answers everyone the same.
 
 Like any web server, these services see your device's IP address and the time of the request. Their own
 policies govern what they do with it.

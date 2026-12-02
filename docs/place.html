@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Черга: графік відключень</title>
+<meta name="description" content="Вам надіслали графік відключень світла. Відкрийте його в застосунку «Черга».">
+<meta property="og:title" content="Графік відключень у «Черзі»">
+<meta property="og:description" content="Вам надіслали місце з графіком відключень. Відкрийте його в застосунку «Черга» — місце вже налаштоване.">
+<style>
+:root { --bg: #f6f7fb; --card: #ffffff; --fg: #1b2140; --muted: #5a6182; --line: #dfe2ee; --amber: #e2a72e; --soft: #eef0f7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #11152a; --card: #1a2040; --fg: #eef0fa; --muted: #a7add0; --line: #2d3560; --amber: #f0bd52; --soft: #232a50; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #11152a; --card: #1a2040; --fg: #eef0fa; --muted: #a7add0; --line: #2d3560; --amber: #f0bd52; --soft: #232a50; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 48px 16px; }
+main { max-width: 480px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center; }
+.mark { width: 56px; height: 56px; border-radius: 14px; background: #26305e; display: grid; place-items: center; }
+h1 { font-size: 1.4rem; line-height: 1.25; margin: 0; }
+p { margin: 0; color: var(--muted); }
+.place { width: 100%; box-sizing: border-box; background: var(--soft); border-radius: 12px; padding: 12px 16px; font-weight: 600; }
+.place small { display: block; font-weight: 400; color: var(--muted); }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+a.btn { display: inline-block; background: var(--amber); color: #2a1d00; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 10px; }
+a.btn.secondary { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+a.btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">
+    <svg width="32" height="32" viewBox="0 0 26 26"><path d="M3 12 13 4l10 8v10H3z" fill="#5a67b0"/><rect x="9.5" y="13" width="7" height="6" rx="1" fill="#f0bd52"/><path d="M13 13v6M9.5 16h7" stroke="#26305e" stroke-width="1"/></svg>
+  </div>
+  <h1>Вам надіслали графік відключень</h1>
+  <div class="place" id="place" hidden></div>
+  <p id="hint">Встановіть «Черга» — графік відключень світла для вашої черги, віджет і сповіщення перед відключенням.</p>
+  <a class="btn" id="open" href="#" hidden>Відкрити в «Черзі»</a>
+  <div class="stores">
+    <a class="btn secondary" id="appstore" href="https://apps.apple.com/app/id6834474632">App Store</a>
+    <a class="btn secondary" id="play" href="https://play.google.com/store/apps/details?id=io.github.zamsh.svitlo">Google Play</a>
+  </div>
+</main>
+<script>
+// «Поділитися місцем» (PER-163). The apps open https://zamsh.github.io/Svitlo_releases/place#r=…&q=… themselves
+// (Universal Links / App Links, see zamsh.github.io/.well-known); this page is what a phone without the app, or an
+// in-app browser that ignores those links, shows. The place is in the fragment, so it never reaches the server.
+// Android: Google Play gets the place as the install referrer, and the app sets it up on its first start. iOS has no
+// such channel: after installing, the «Відкрити» button (the app's own scheme) brings the place over.
+(function () {
+  var regions = {
+    "poltava": "Полтавська область", "kyiv": "Київ", "dnipro-dtek": "Дніпропетровська (ДТЕК)",
+    "dnipro-cek": "Дніпропетровська (ЦЕК)", "lviv": "Львівська область", "odesa": "Одеська область",
+    "ivano-frankivsk": "Івано-Франківська область", "mykolaiv": "Миколаївська область",
+    "kirovohrad": "Кіровоградська область", "zhytomyr": "Житомирська область", "chernivtsi": "Чернівецька область",
+    "rivne": "Рівненська область", "cherkasy": "Черкаська область", "kharkiv": "Харківська область",
+    "zaporizhzhia": "Запорізька область", "khmelnytskyi": "Хмельницька область", "ternopil": "Тернопільська область",
+    "zakarpattia": "Закарпатська область", "volyn": "Волинська область", "sumy": "Сумська область",
+    "chernihiv": "Чернігівська область", "kyiv-region": "Київська область"
+  };
+  var params = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var r = params.get("r"), q = params.get("q");
+  if (!r || !regions[r] || !q || !/^[0-9]{1,2}(\.[0-9])?$/.test(q)) return;   // not a place: a plain store page
+  // Only the known parameters, re-encoded: nothing from the fragment reaches the links below as it was typed.
+  var clean = new URLSearchParams();
+  ["r", "q", "c", "cn", "s", "sn", "h", "hn"].forEach(function (k) {
+    var v = params.get(k);
+    if (v) clean.set(k, v.slice(0, 120));
+  });
+  var raw = clean.toString().replace(/\+/g, "%20");   // the apps read "+" as a plus, not a space
+
+  var place = document.getElementById("place");
+  var house = params.get("sn") && params.get("hn") ? params.get("sn") + ", " + params.get("hn") : null;
+  place.textContent = house || ("Черга " + q);
+  var small = document.createElement("small");
+  small.textContent = regions[r];
+  place.appendChild(small);
+  place.hidden = false;
+  document.getElementById("hint").textContent =
+    "Встановіть «Черга» — і місце налаштується. Вже встановили? Відкрийте посилання в застосунку:";
+
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var play = "https://play.google.com/store/apps/details?id=io.github.zamsh.svitlo&referrer=" +
+    encodeURIComponent("utm_source=place_link&utm_medium=share&" + raw);
+  document.getElementById("play").href = play;
+
+  var open = document.getElementById("open");
+  if (android) {
+    // Opens the app, or Google Play (with the place as the referrer) where it isn't installed.
+    open.href = "intent://place?" + raw + "#Intent;scheme=cherha-zamsh;package=io.github.zamsh.svitlo;S.browser_fallback_url=" +
+      encodeURIComponent(play) + ";end";
+    document.getElementById("appstore").hidden = true;
+  } else {
+    open.href = "cherha-zamsh://place?" + raw;
+    if (ios) document.getElementById("play").hidden = true;
+  }
+  open.hidden = !(ios || android);
+})();
+</script>
+</body>
+</html>

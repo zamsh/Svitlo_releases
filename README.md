@@ -10,7 +10,8 @@ address. iOS 17+ and Android; the app UI is in Ukrainian. Source code is private
 
 This repository holds what the apps and the store listings link to:
 
-- `docs/` — served by GitHub Pages at https://zamsh.github.io/Svitlo_releases/: the
+- `docs/` — served by GitHub Pages at https://zamsh.github.io/Svitlo_releases/: the landing page (`index.html`,
+  with `sitemap.xml` and images in `img/`), the
   [privacy policy](https://zamsh.github.io/Svitlo_releases/privacy), the
   [support page](https://zamsh.github.io/Svitlo_releases/support) and the Android testing page
 - `gpv-index/`, `roe-index/`, `khoe-index/`, `voe-index/` — address → sub-queue indexes for Poltava, Rivne, the Kharkiv

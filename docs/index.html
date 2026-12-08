@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="uk">
 <head>
@@ -23,6 +26,7 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
+  "@id": "https://zamsh.github.io/Svitlo_releases/#app",
   "name": "Черга: відключення світла",
   "alternateName": ["Черга", "Cherha", "Черга: графік відключень"],
   "url": "https://zamsh.github.io/Svitlo_releases/",
@@ -123,6 +127,8 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 th { background: var(--soft); font-size: .85rem; color: var(--muted); font-weight: 600; }
+td a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+td a:hover { text-decoration-color: currentColor; }
 td.src { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
 @media (max-width: 560px) { td.src, th.src { display: none; } th, td { padding: 10px 12px; } }
 .note { color: var(--muted); font-size: .92rem; margin: 12px 0 0; }
@@ -178,28 +184,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
       <table>
         <thead><tr><th>Регіон</th><th>Оператор</th><th class="src">Джерело</th></tr></thead>
         <tbody>
-          <tr><td>Київ</td><td>ДТЕК Київські електромережі</td><td class="src">yasno.ua</td></tr>
-          <tr><td>Київська область</td><td>ДТЕК Київські регіональні електромережі</td><td class="src">dtek-krem.com.ua</td></tr>
-          <tr><td>Волинська область</td><td>Волиньобленерго</td><td class="src">energy.volyn.ua</td></tr>
-          <tr><td>Дніпропетровська область</td><td>ДТЕК Дніпровські електромережі</td><td class="src">yasno.ua</td></tr>
-          <tr><td>Дніпропетровська область</td><td>ЦЕК</td><td class="src">yasno.ua</td></tr>
-          <tr><td>Житомирська область</td><td>Житомиробленерго</td><td class="src">ztoe.com.ua</td></tr>
-          <tr><td>Закарпатська область</td><td>Закарпаттяобленерго</td><td class="src">zakarpat.energy</td></tr>
-          <tr><td>Запорізька область</td><td>Запоріжжяобленерго</td><td class="src">zoe.com.ua</td></tr>
-          <tr><td>Івано-Франківська область</td><td>Прикарпаттяобленерго</td><td class="src">svitlo.oe.if.ua</td></tr>
-          <tr><td>Кіровоградська область</td><td>Кіровоградобленерго</td><td class="src">kiroe.com.ua</td></tr>
-          <tr><td>Львівська область</td><td>Львівобленерго</td><td class="src">poweron.loe.lviv.ua</td></tr>
-          <tr><td>Миколаївська область</td><td>Миколаївобленерго</td><td class="src">off.energy.mk.ua</td></tr>
-          <tr><td>Одеська область</td><td>ДТЕК Одеські електромережі</td><td class="src">dtek-oem.com.ua</td></tr>
-          <tr><td>Полтавська область</td><td>Полтаваобленерго</td><td class="src">poe.pl.ua</td></tr>
-          <tr><td>Рівненська область</td><td>Рівнеобленерго</td><td class="src">roe.vsei.ua</td></tr>
-          <tr><td>Сумська область</td><td>Сумиобленерго</td><td class="src">soe.com.ua</td></tr>
-          <tr><td>Тернопільська область</td><td>Тернопільобленерго</td><td class="src">poweron.toe.com.ua</td></tr>
-          <tr><td>Харківська область</td><td>Харківобленерго</td><td class="src">oblenergo.kharkiv.ua, Telegram</td></tr>
-          <tr><td>Хмельницька область</td><td>Хмельницькобленерго</td><td class="src">hoe.com.ua</td></tr>
-          <tr><td>Черкаська область</td><td>Черкасиобленерго</td><td class="src">cherkasyoblenergo.com</td></tr>
-          <tr><td>Чернівецька область</td><td>Чернівціобленерго</td><td class="src">oblenergo.cv.ua</td></tr>
-          <tr><td>Чернігівська область</td><td>Чернігівобленерго</td><td class="src">chernihivoblenergo.com.ua</td></tr>
+          {%- for r in site.data.regions %}{% for o in r.operators %}
+          <tr><td><a href="{{ r.key }}">{{ r.title }}</a></td><td>{{ o.name }}</td><td class="src">{{ o.host }}{% if o.extra contains 't.me/' %}, Telegram{% endif %}</td></tr>
+          {%- endfor %}{% endfor %}
         </tbody>
       </table>
     </div>

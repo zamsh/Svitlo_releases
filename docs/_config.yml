@@ -1,2 +1,10 @@
 title: Черга
 description: ""
+# Region pages: data in _data/regions.yml, one empty file per region in _regions/, layout _layouts/region.html.
+collections:
+  regions:
+    output: true
+    permalink: /:name
+defaults:
+  - scope: { type: regions }
+    values: { layout: region }

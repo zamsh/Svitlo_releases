@@ -1,0 +1,154 @@
+{%- assign r = site.data.regions | where: "key", page.slug | first -%}
+{%- assign home = "https://zamsh.github.io/Svitlo_releases/" -%}
+{%- assign url = home | append: r.key -%}
+{%- assign heading = "Графік відключень світла — " | append: r.title -%}
+{%- capture description -%}Графік відключень світла {{ r.where }} для вашої черги: віджет на головному екрані, нагадування перед відключенням{% if r.finder %}, пошук черги за адресою{% endif %}. Безкоштовний застосунок «Черга» для iPhone і Android.{%- endcapture -%}
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ heading }} | Черга</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ url }}">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6834474632">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Черга">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ heading }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ home }}img/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ url }}",
+  "url": "{{ url }}",
+  "name": {{ heading | jsonify }},
+  "description": {{ description | jsonify }},
+  "inLanguage": "uk",
+  "about": {
+    "@type": "MobileApplication",
+    "@id": "{{ home }}#app",
+    "name": "Черга: відключення світла",
+    "url": "{{ home }}"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Черга", "item": "{{ home }}" },
+      { "@type": "ListItem", "position": 2, "name": {{ r.title | jsonify }}, "item": "{{ url }}" }
+    ]
+  }
+}
+</script>
+<style>
+:root { --bg: #f6f7fb; --card: #ffffff; --fg: #1b2140; --muted: #5a6182; --line: #dfe2ee; --amber: #e2a72e; --soft: #eef0f7; --hero: #1d2550; --hero-fg: #eef0fa; --hero-muted: #b8bedf; --link: #2d4fc4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #11152a; --card: #1a2040; --fg: #eef0fa; --muted: #a7add0; --line: #2d3560; --amber: #f0bd52; --soft: #232a50; --hero: #0c1022; --link: #9fb4ff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #11152a; --card: #1a2040; --fg: #eef0fa; --muted: #a7add0; --line: #2d3560; --amber: #f0bd52; --soft: #232a50; --hero: #0c1022; --link: #9fb4ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header.hero { background: var(--hero); color: var(--hero-fg); padding: 32px 0 36px; }
+.crumbs { font-size: .9rem; color: var(--hero-muted); margin: 0; }
+.crumbs a { color: var(--hero-fg); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.crumbs img { width: 28px; height: 28px; border-radius: 7px; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 20px 0 12px; text-wrap: balance; }
+.lead { color: var(--hero-muted); font-size: 1.08rem; margin: 0 0 24px; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+a.badge { display: inline-block; line-height: 0; border-radius: 9px; }
+a.badge img { height: 48px; width: auto; }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+main section { padding: 32px 0 0; }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 10px; }
+main p { margin: 0 0 10px; }
+.ops { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 10px; }
+.ops li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.ops b { display: block; }
+.ops span { color: var(--muted); }
+.regions { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.regions a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font-size: .92rem; }
+.regions a[aria-current] { background: var(--soft); font-weight: 600; }
+.disclaimer { background: var(--soft); border-radius: 14px; padding: 16px 18px; margin: 32px 0 0; }
+footer { color: var(--muted); font-size: .9rem; padding: 32px 0 48px; }
+footer a { color: inherit; }
+footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="./"><img src="img/icon.png" alt="" width="28" height="28">Черга</a> › {{ r.title }}</p>
+    <h1>{{ heading }}</h1>
+    <p class="lead">«Черга» показує графік погодинних відключень світла {{ r.where }} для вашої черги: у застосунку, у віджеті на головному екрані й на екрані блокування. Безкоштовно, без реклами й реєстрації.</p>
+    <div class="stores">
+      <a class="badge" href="https://apps.apple.com/app/id6834474632"><img src="img/app-store-badge.svg" alt="Завантажити в App Store" width="144" height="48"></a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=io.github.zamsh.svitlo"><img src="img/google-play-badge.png" alt="Завантажити з Google Play" width="162" height="48"></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Хто публікує графік</h2>
+    <ul class="ops">
+      {%- for o in r.operators %}
+      <li><b>{{ o.name }}</b><span>Офіційне джерело: <a href="https://{{ o.host }}">{{ o.host }}</a></span></li>
+      {%- endfor %}
+    </ul>
+    <p>{% if r.via %}Графік публікує оператор системи розподілу. {{ r.via }} «Черга» регулярно перевіряє оновлення й показує, які відключення додали або скасували.{% else %}{% if r.operators.size > 1 %}Графіки публікують оператори системи розподілу. «Черга» бере їх{% else %}Графік публікує оператор системи розподілу. «Черга» бере його{% endif %} з офіційного джерела, регулярно перевіряє оновлення й показує, які відключення додали або скасували.{% endif %}{% for o in r.operators %}{% if o.extra %} {{ o.extra }}{% endif %}{% endfor %}</p>
+    {%- if r.note %}
+    <p>{{ r.note }}</p>
+    {%- endif %}
+  </section>
+
+  <section>
+    <h2>Черги й підчерги</h2>
+    <p>{{ r.queues }}</p>
+    {%- if r.finder %}
+    <p>Не знаєте свою чергу? У застосунку натисніть на чергу, потім «Не знаєте свою підчергу? Знайти за адресою» і виберіть населений пункт, вулицю й будинок.</p>
+    {%- else %}
+    <p>Пошуку черги за адресою для цього регіону в застосунку поки немає. Свою чергу можна дізнатися на сайті оператора або в рахунку за електроенергію.</p>
+    {%- endif %}
+  </section>
+
+  <section>
+    <h2>Нагадування{% if r.emergency %} й аварійні відключення{% endif %}</h2>
+    <p>«Черга» нагадує про відключення заздалегідь — за скільки хвилин, вирішуєте ви. Можна ввімкнути тихі години й нагадування про ввімкнення світла.{% if r.emergency %} Коли оператор оголошує аварійні відключення (ГАВ), застосунок попереджає: у цей час графік може не діяти.{% endif %}</p>
+  </section>
+
+  <section>
+    <h2>Віджет графіка на екрані</h2>
+    <p>На iPhone утримуйте палець на порожньому місці головного екрана, натисніть «Редагувати» → «Додати віджет» → «Черга». На Android відкрийте «Віджети» і виберіть «Черга» або в застосунку натисніть «Налаштування» → «Додати віджет на екран».</p>
+  </section>
+
+  <section>
+    <h2>Інші регіони</h2>
+    <ul class="regions">
+      {%- for o in site.data.regions %}
+      <li><a href="{{ o.key }}"{% if o.key == r.key %} aria-current="page"{% endif %}>{{ o.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <p class="disclaimer">«Черга» — незалежний застосунок, не пов'язаний з обленерго, ДТЕК, YASNO чи державою. Офіційне джерело графіків — сайт вашого оператора.</p>
+</main>
+
+<footer class="wrap">
+  <nav>
+    <a href="./">Головна</a>
+    <a href="support">Підтримка</a>
+    <a href="privacy">Політика конфіденційності</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ This repository holds what the apps and the store listings link to:
   [privacy policy](https://zamsh.github.io/Svitlo_releases/privacy), the
   [support page](https://zamsh.github.io/Svitlo_releases/support) and the Android testing page
 - region pages (`/kyiv`, `/dnipro`, …) — built by Jekyll from one data file, `docs/_data/regions.yml`, with the
-  layout `docs/_layouts/region.html`; the same file fills the region table on the landing page and the sitemap.
+  layout `docs/_layouts/region.html`; the same file fills the region table on the landing page, the sitemap and the region list in `docs/llms.txt`.
   A new region = one entry in `regions.yml` plus an empty `docs/_regions/<key>.html` (two `---` lines). Write only
   what the apps' code does (`Region`, `RegionRegistry`, the iOS README region table)
 - `gpv-index/`, `roe-index/`, `khoe-index/`, `voe-index/` — address → sub-queue indexes for Poltava, Rivne, the Kharkiv

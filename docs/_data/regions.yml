@@ -1,0 +1,224 @@
+# One entry per region page, in the order of the region table on the main page.
+# A new region = one entry here + an empty file docs/_regions/<key>.html (two lines of front matter).
+# Facts come from the apps' code (Region, RegionRegistry, README region table); don't add what the code doesn't do.
+#
+# key        page URL (/<key>), the app's Region.rawValue (Dnipro DTEK and ЦЕК share /dnipro)
+# title      page heading after «Графік відключень світла — »; no brand names
+# where      «у Дніпрі та Дніпропетровській області»: where the schedule applies, for running text
+# operators  name (as in the app), host (the official source, linked as https://<host>), extra (optional HTML, after the source sentence)
+# queues     how the operator numbers queues (HTML)
+# finder     the app finds the queue by address (Region.hasQueueFinder)
+# emergency  the app warns about emergency outages (ГАВ) in this region (README «ГАВ» column ✅)
+# via        optional (HTML): how the app gets the schedule, where it is not read from the operator's site itself
+# note       optional paragraph (HTML) with what is special about the region
+
+- key: kyiv
+  title: Київ
+  where: у Києві
+  operators:
+    - { name: ДТЕК Київські електромережі, host: yasno.ua }
+  queues: У Києві 60 груп — від 1 до 60, без підчерг.
+  finder: true
+  emergency: true
+
+- key: kyiv-region
+  title: Київська область
+  where: у Київській області
+  operators:
+    - { name: ДТЕК Київські регіональні електромережі, host: dtek-krem.com.ua }
+  via: >-
+    Сайт оператора закритий перевіркою від ботів, тому «Черга» отримує графік через відкрите дзеркало
+    <a href="https://github.com/uapowerguardkit/outage-data-ua">outage-data-ua</a> — воно приблизно кожні 5 хвилин
+    копіює графік із dtek-krem.com.ua. Якщо дзеркало не оновлювалося понад 6 годин, застосунок вважає джерело
+    недоступним і не видає старий графік за актуальний.
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: false
+  emergency: true
+
+- key: volyn
+  title: Волинська область
+  where: у Луцьку та Волинській області
+  operators:
+    - { name: Волиньобленерго, host: energy.volyn.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+  note: Волиньобленерго публікує графік картинкою. «Черга» розпізнає її і показує години відключень саме для вашої підчерги.
+
+- key: dnipro
+  title: Дніпропетровська область
+  where: у Дніпрі та Дніпропетровській області
+  operators:
+    - { name: ДТЕК Дніпровські електромережі, host: yasno.ua }
+    - { name: ЦЕК, host: yasno.ua }
+  queues: >-
+    У ДТЕК Дніпровські електромережі групи від 1.1 до 18.1 (з 26 листопада 2026 року; раніше було 1.1–6.2).
+    У ЦЕК — 6 черг із підчергами від 1.1 до 6.2.
+  finder: true
+  emergency: true
+  note: >-
+    У регіоні два оператори, і графіки в них різні. Ваш оператор — ДТЕК Дніпровські електромережі чи ЦЕК —
+    вказаний у рахунку за світло. У ДТЕК група будинку може змінюватися, тому для нього «Черга» зберігає адресу
+    й перевіряє групу під час кожного оновлення графіка.
+
+- key: zhytomyr
+  title: Житомирська область
+  where: у Житомирі та Житомирській області
+  operators:
+    - { name: Житомиробленерго, host: ztoe.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: zakarpattia
+  title: Закарпатська область
+  where: в Ужгороді та Закарпатській області
+  operators:
+    - { name: Закарпаттяобленерго, host: zakarpat.energy }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+  note: Закарпаттяобленерго публікує графік картинкою. «Черга» розпізнає її і показує години відключень саме для вашої підчерги.
+
+- key: zaporizhzhia
+  title: Запорізька область
+  where: у Запоріжжі та Запорізькій області
+  operators:
+    - { name: Запоріжжяобленерго, host: zoe.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: true
+
+- key: ivano-frankivsk
+  title: Івано-Франківська область
+  where: в Івано-Франківську та Івано-Франківській області
+  operators:
+    - { name: Прикарпаттяобленерго, host: svitlo.oe.if.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: kirovohrad
+  title: Кіровоградська область
+  where: у Кропивницькому та Кіровоградській області
+  operators:
+    - { name: Кіровоградобленерго, host: kiroe.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: lviv
+  title: Львівська область
+  where: у Львові та Львівській області
+  operators:
+    - { name: Львівобленерго, host: poweron.loe.lviv.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: mykolaiv
+  title: Миколаївська область
+  where: у Миколаєві та Миколаївській області
+  operators:
+    - { name: Миколаївобленерго, host: off.energy.mk.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: odesa
+  title: Одеська область
+  where: в Одесі та Одеській області
+  operators:
+    - { name: ДТЕК Одеські електромережі, host: dtek-oem.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: true
+
+- key: poltava
+  title: Полтавська область
+  where: у Полтаві та Полтавській області
+  operators:
+    - name: Полтаваобленерго
+      host: poe.pl.ua
+      extra: Про аварійні відключення оператор повідомляє в <a href="https://t.me/s/poltavaOE">Telegram-каналі</a> — «Черга» стежить і за ним.
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: true
+
+- key: rivne
+  title: Рівненська область
+  where: у Рівному та Рівненській області
+  operators:
+    - { name: Рівнеобленерго, host: roe.vsei.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: sumy
+  title: Сумська область
+  where: у Сумах та Сумській області
+  operators:
+    - { name: Сумиобленерго, host: soe.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: false
+  emergency: false
+  note: Сумиобленерго публікує графік картинкою в новинах на сайті. «Черга» розпізнає її і показує години відключень саме для вашої підчерги.
+
+- key: ternopil
+  title: Тернопільська область
+  where: у Тернополі та Тернопільській області
+  operators:
+    - { name: Тернопільобленерго, host: poweron.toe.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: false
+
+- key: kharkiv
+  title: Харківська область
+  where: у Харкові та Харківській області
+  operators:
+    - name: Харківобленерго
+      host: oblenergo.kharkiv.ua
+      extra: Графіки й повідомлення про аварійні відключення оператор публікує також у <a href="https://t.me/s/kharkivenergy">Telegram-каналі</a> — «Черга» читає обидва джерела.
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: true
+
+- key: khmelnytskyi
+  title: Хмельницька область
+  where: у Хмельницькому та Хмельницькій області
+  operators:
+    - { name: Хмельницькобленерго, host: hoe.com.ua }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: true
+  emergency: true
+
+- key: cherkasy
+  title: Черкаська область
+  where: у Черкасах та Черкаській області
+  operators:
+    - { name: Черкасиобленерго, host: cherkasyoblenergo.com }
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: false
+  emergency: true
+
+- key: chernivtsi
+  title: Чернівецька область
+  where: у Чернівцях та Чернівецькій області
+  operators:
+    - { name: Чернівціобленерго, host: oblenergo.cv.ua }
+  queues: У регіоні 12 груп — від 1 до 12, без підчерг.
+  finder: true
+  emergency: false
+
+- key: chernihiv
+  title: Чернігівська область
+  where: у Чернігові та Чернігівській області
+  operators:
+    - name: Чернігівобленерго
+      host: chernihivoblenergo.com.ua
+      extra: Зміни до графіка оператор публікує в <a href="https://t.me/s/chernigivoblenergo">Telegram-каналі</a> — «Черга» враховує і їх.
+  queues: Графік складено для 6 черг, кожна з двома підчергами — від 1.1 до 6.2.
+  finder: false
+  emergency: false
+  note: Чернігівобленерго публікує графік картинкою. «Черга» розпізнає її і показує години відключень саме для вашої підчерги.

@@ -1,31 +1,31 @@
 {
  "meta": {
-  "url": "https://www.poe.pl.ua/wp-content/uploads/2026/12/HPV_26_27-2.pdf",
-  "sha256": "be8bf638ebd2936139e4bf58704e92a3c01cbecf0077a21e7f020b0bd6a2a0db",
+  "url": "https://www.poe.pl.ua/wp-content/uploads/2026/12/HPV_26_27-hruden-onovlenyj-.sajt.pdf",
+  "sha256": "8cc235e9d1d6aeca2a4641476aaa74c3ab0ccaeceee524c49efe69c4f1db35d5",
   "valid_from": "2026-10-01",
   "valid_to": "2027-04-01",
-  "generated_at": "2026-12-03T09:51:39+00:00"
+  "generated_at": "2026-12-09T17:55:53+00:00"
  },
  "stats": {
-  "rows": 1013,
-  "entries": 9169,
+  "rows": 1040,
+  "entries": 9449,
   "rows_per_queue": {
-   "1.1": 52,
-   "1.2": 87,
-   "2.1": 112,
-   "2.2": 114,
-   "3.1": 39,
-   "3.2": 57,
-   "4.1": 75,
-   "4.2": 121,
-   "5.1": 81,
-   "5.2": 50,
-   "6.1": 112,
-   "6.2": 113
+   "1.1": 58,
+   "1.2": 90,
+   "2.1": 110,
+   "2.2": 115,
+   "3.1": 41,
+   "3.2": 56,
+   "4.1": 80,
+   "4.2": 118,
+   "5.1": 83,
+   "5.2": 54,
+   "6.1": 117,
+   "6.2": 118
   },
-  "blocks": 92,
+  "blocks": 93,
   "blocks_out_of_order": 2,
-  "previous_entries": 9696
+  "previous_entries": 9169
  },
  "problems": []
 }

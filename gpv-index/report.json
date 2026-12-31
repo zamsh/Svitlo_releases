@@ -1,21 +1,21 @@
 {
  "meta": {
-  "url": "https://www.poe.pl.ua/wp-content/uploads/2026/12/HPV_26_27-hruden-onovlenyj-.sajt.pdf",
-  "sha256": "8cc235e9d1d6aeca2a4641476aaa74c3ab0ccaeceee524c49efe69c4f1db35d5",
+  "url": "https://www.poe.pl.ua/wp-content/uploads/2026/12/HPV_26_27-lystopad-onovlenyj-.sajt.pdf",
+  "sha256": "b1edfa4f864c88f83795927f4a7233156736f7adfe3ab43e0935e211b7c1eb29",
   "valid_from": "2026-10-01",
   "valid_to": "2027-04-01",
-  "generated_at": "2026-12-09T17:55:53+00:00"
+  "generated_at": "2026-12-31T12:19:50+00:00"
  },
  "stats": {
-  "rows": 1040,
-  "entries": 9449,
+  "rows": 1039,
+  "entries": 9460,
   "rows_per_queue": {
    "1.1": 58,
    "1.2": 90,
    "2.1": 110,
    "2.2": 115,
    "3.1": 41,
-   "3.2": 56,
+   "3.2": 55,
    "4.1": 80,
    "4.2": 118,
    "5.1": 83,
@@ -25,7 +25,7 @@
   },
   "blocks": 93,
   "blocks_out_of_order": 2,
-  "previous_entries": 9169
+  "previous_entries": 9449
  },
  "problems": []
 }
